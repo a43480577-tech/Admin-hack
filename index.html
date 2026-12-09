@@ -1,0 +1,899 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAIVAN BHAI | License Manager</title>
+
+<style>
+:root {
+  --bg: #080d19;
+  --panel: #111b2e;
+  --panel2: #17243a;
+  --border: #293b58;
+  --text: #f1f5ff;
+  --muted: #9eafcc;
+  --primary: #6d8fff;
+  --green: #43d9a1;
+  --red: #ff657b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, #1b2d54, transparent 35%),
+    linear-gradient(145deg, #080d19, #0c1527);
+  font-family: system-ui, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px 14px 40px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #8caaff, #5849c9);
+  box-shadow: 0 8px 25px #657cff30;
+}
+
+h1 {
+  font-size: clamp(20px, 4vw, 29px);
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.owner {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  padding: 9px 13px;
+  border-radius: 14px;
+  text-align: right;
+}
+
+.owner small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.owner strong {
+  font-size: 13px;
+}
+
+.panel {
+  background: rgba(17, 27, 46, .94);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 17px;
+  margin: 15px 0;
+  box-shadow: 0 10px 30px #00000018;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+p {
+  color: var(--muted);
+  margin: 6px 0;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 10px 0 5px;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 11px;
+  border: 1px solid #304462;
+  background: #0a1426;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: var(--primary);
+}
+
+button {
+  cursor: pointer;
+  font-weight: 700;
+  background: linear-gradient(135deg, #4167b8, #5d54bd);
+  border-color: #637fc9;
+}
+
+button:hover {
+  filter: brightness(1.12);
+}
+
+button.secondary {
+  background: #1b2942;
+  border-color: #3b4f72;
+}
+
+button.danger {
+  background: #512633;
+  border-color: #854253;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+
+.row > * {
+  flex: 1;
+  min-width: 130px;
+}
+
+.telegram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-decoration: none;
+  color: white;
+  background: #168bd0;
+  border: 1px solid #50b6ef;
+  border-radius: 13px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.telegram img {
+  width: 23px;
+  height: 23px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stat-box {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px;
+}
+
+.stat-number {
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.notice {
+  background: #332b1b;
+  border: 1px solid #65502b;
+  color: #ffdf9b;
+  padding: 13px;
+  border-radius: 13px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.message {
+  margin-top: 10px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  color: var(--red);
+}
+
+.success {
+  color: var(--green);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+td code {
+  color: #c5d3ff;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.actions button {
+  width: auto;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 30px;
+  background: #26334c;
+  font-size: 12px;
+}
+
+.active {
+  color: var(--green);
+}
+
+.banned {
+  color: var(--red);
+}
+
+footer {
+  text-align: center;
+  color: #7183a4;
+  font-size: 12px;
+  padding-top: 20px;
+}
+
+@media(max-width: 600px) {
+  main {
+    padding: 14px 10px 30px;
+  }
+
+  .logo {
+    width: 45px;
+    height: 45px;
+  }
+
+  .owner {
+    padding: 7px 9px;
+  }
+
+  .owner strong {
+    font-size: 11px;
+  }
+
+  .panel {
+    padding: 13px;
+  }
+
+  .stats {
+    gap: 7px;
+  }
+
+  .stat-box {
+    padding: 10px;
+  }
+
+  .stat-number {
+    font-size: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+  <div class="brand">
+    <div class="logo">HB</div>
+    <div>
+      <h1>License Manager</h1>
+      <div class="subtitle">Firebase License Control Panel</div>
+    </div>
+  </div>
+
+  <div class="owner">
+    <small>OWNER</small>
+    <strong>HAIVAN BHAI</strong>
+  </div>
+</header>
+
+<div class="panel">
+  <div class="row" style="align-items:center">
+    <div>
+      <h2>Welcome, Admin</h2>
+      <p>Manage your license keys easily.</p>
+    </div>
+
+    <a class="telegram"
+       href="https://t.me/HAIVANFF01"
+       target="_blank"
+       rel="noopener noreferrer">
+
+      <img src="https://telegram.org/img/t_logo.png"
+           alt="Telegram">
+
+      Connect to HAIVAN BHAI
+    </a>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Database Connection</h2>
+
+  <label>Firebase Realtime Database URL</label>
+
+  <div class="row">
+    <input id="dbUrl"
+      value="https://ev-project-ea9f8-default-rtdb.firebaseio.com"
+      placeholder="https://YOUR-PROJECT-default-rtdb.firebaseio.com">
+
+    <button onclick="connectFirebase()">Connect / Refresh</button>
+  </div>
+
+  <div id="connectionMessage" class="message"></div>
+
+  <p style="font-size:12px">
+    Supported paths: /licenseKeys · /keys · /Key · /licenseKey · /Keys
+  </p>
+</div>
+
+<div class="panel">
+  <div class="stats">
+    <div class="stat-box">
+      <div class="stat-number" id="totalKeys">0</div>
+      <div class="stat-label">Total Keys</div>
+    </div>
+
+    <div class="stat-box">
+      <div class="stat-number" id="activeKeys">0</div>
+      <div class="stat-label">Active Keys</div>
+    </div>
+
+    <div class="stat-box">
+      <div class="stat-number" id="bannedKeys">0</div>
+      <div class="stat-label">Banned Keys</div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Create License Key</h2>
+
+  <label>License Key</label>
+  <input id="newKey" placeholder="CK1-XXXX-XXXX-XXXX-XXXX">
+
+  <label>Customer Name</label>
+  <input id="newName" placeholder="Customer name">
+
+  <div class="row">
+    <div>
+      <label>Expiry Date</label>
+      <input id="newExpiry" type="date">
+    </div>
+
+    <div>
+      <label>Device Limit</label>
+      <input id="newLimit" type="number" value="1" min="-1">
+    </div>
+  </div>
+
+  <p style="font-size:12px">
+    Device limit -1 = Unlimited. Expiry खाली रखने पर Never.
+  </p>
+
+  <button onclick="createKey()">Create Key</button>
+  <div id="createMessage" class="message"></div>
+</div>
+
+<div class="panel">
+  <h2>License Keys</h2>
+
+  <div class="row">
+    <input id="searchBox"
+      placeholder="Search key or customer..."
+      oninput="renderKeys()">
+
+    <select id="statusFilter" onchange="renderKeys()">
+      <option value="all">All Status</option>
+      <option value="active">Active</option>
+      <option value="banned">Banned</option>
+    </select>
+
+    <button class="secondary" onclick="connectFirebase()">Refresh</button>
+  </div>
+
+  <div class="table-wrap" style="margin-top:15px">
+    <table>
+      <thead>
+        <tr>
+          <th>License</th>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Expiry</th>
+          <th>Devices</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody id="keysTable">
+        <tr>
+          <td colspan="6">Connect Firebase to load keys.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="listMessage" class="message"></div>
+</div>
+
+<div class="panel">
+  <h2>Security Notice</h2>
+
+  <div class="notice">
+    Security: यह साइट Firebase Authentication के बिना REST API इस्तेमाल करती है।
+    Database rules खुले होने पर कोई भी व्यक्ति keys बदल या delete कर सकता है।
+    इसे public rules के साथ संवेदनशील database पर इस्तेमाल न करें।
+  </div>
+</div>
+
+<footer>
+  OWNER · HAIVAN BHAI<br>
+  License Key Manager
+</footer>
+
+</main>
+
+<script>
+const PATHS = [
+  "licenseKeys",
+  "keys",
+  "Key",
+  "licenseKey",
+  "Keys"
+];
+
+let databaseUrl = "";
+let currentPath = "licenseKeys";
+let licenseData = {};
+
+/* Firebase URL normalize */
+function getDatabaseUrl() {
+  let url = document.getElementById("dbUrl").value.trim();
+
+  url = url.replace(/\/+$/, "");
+
+  if (!url) {
+    throw new Error("Firebase URL enter करें");
+  }
+
+  return url;
+}
+
+/* REST API request */
+async function firebaseRequest(path, method = "GET", data = null) {
+  const url = databaseUrl + "/" + path + ".json";
+
+  const options = {
+    method: method,
+    headers: {
+      "Content-Type": "application/json"
+    }
+  };
+
+  if (data !== null) {
+    options.body = JSON.stringify(data);
+  }
+
+  const response = await fetch(url, options);
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      result.error || "Firebase request failed: " + response.status
+    );
+  }
+
+  return result;
+}
+
+/* Firebase connect */
+async function connectFirebase() {
+  const message = document.getElementById("connectionMessage");
+
+  message.className = "message";
+  message.textContent = "Connecting to Firebase...";
+
+  try {
+    databaseUrl = getDatabaseUrl();
+
+    let found = false;
+    let foundData = {};
+
+    /*
+      पहले पुराने known paths check होंगे।
+      Existing keys जिस path में मिलेंगी,
+      उसी path को management के लिए select किया जाएगा।
+    */
+    for (const path of PATHS) {
+      const data = await firebaseRequest(path);
+
+      if (data && typeof data === "object") {
+        const keys = Object.keys(data);
+
+        if (keys.length > 0) {
+          currentPath = path;
+          foundData = data;
+          found = true;
+          break;
+        }
+      }
+    }
+
+    /*
+      अगर किसी known path में keys नहीं मिलीं,
+      तो root data से संभावित keys खोजें।
+    */
+    if (!found) {
+      const root = await firebaseRequest("");
+
+      if (root && typeof root === "object") {
+        for (const path of PATHS) {
+          if (root[path] && typeof root[path] === "object") {
+            currentPath = path;
+            foundData = root[path];
+            found = true;
+            break;
+          }
+        }
+      }
+    }
+
+    licenseData = foundData || {};
+
+    message.className = "message success";
+    message.textContent =
+      "Connected successfully. Path: /" + currentPath;
+
+    renderKeys();
+
+  } catch (error) {
+    message.className = "message error";
+    message.textContent = error.message;
+  }
+}
+
+/* Convert expiry to readable date */
+function formatExpiry(value) {
+  if (!value || Number(value) === 0) {
+    return "Never";
+  }
+
+  const date = new Date(Number(value));
+
+  if (isNaN(date.getTime())) {
+    return String(value);
+  }
+
+  return date.toLocaleDateString();
+}
+
+/* Status normalize */
+function getStatus(data) {
+  return String(data.status || "active").toLowerCase();
+}
+
+/* Device count */
+function getDeviceCount(data) {
+  if (!data.devices || typeof data.devices !== "object") {
+    return 0;
+  }
+
+  return Object.keys(data.devices).length;
+}
+
+/* Update stats and table */
+function renderKeys() {
+  const table = document.getElementById("keysTable");
+  const search = document.getElementById("searchBox")
+    .value.toLowerCase();
+
+  const filter = document.getElementById("statusFilter").value;
+
+  const entries = Object.entries(licenseData || {});
+
+  let total = entries.length;
+  let active = 0;
+  let banned = 0;
+
+  entries.forEach(([key, data]) => {
+    const status = getStatus(data || {});
+
+    if (status === "banned") {
+      banned++;
+    } else {
+      active++;
+    }
+  });
+
+  document.getElementById("totalKeys").textContent = total;
+  document.getElementById("activeKeys").textContent = active;
+  document.getElementById("bannedKeys").textContent = banned;
+
+  const filtered = entries.filter(([key, data]) => {
+    data = data || {};
+
+    const status = getStatus(data);
+
+    const matchesSearch =
+      key.toLowerCase().includes(search) ||
+      String(data.name || "").toLowerCase().includes(search);
+
+    const matchesStatus =
+      filter === "all" || status === filter;
+
+    return matchesSearch && matchesStatus;
+  });
+
+  if (filtered.length === 0) {
+    table.innerHTML =
+      '<tr><td colspan="6">No license keys found.</td></tr>';
+    return;
+  }
+
+  table.innerHTML = filtered.map(([key, data]) => {
+    data = data || {};
+
+    const status = getStatus(data);
+    const expiry = formatExpiry(data.expiresAt);
+    const devices = getDeviceCount(data);
+    const limit = data.deviceLimit ?? 1;
+
+    return `
+      <tr>
+        <td><code>${escapeHtml(key)}</code></td>
+        <td>${escapeHtml(data.name || "-")}</td>
+        <td>
+          <span class="badge ${status}">
+            ${escapeHtml(status)}
+          </span>
+        </td>
+        <td>${escapeHtml(expiry)}</td>
+        <td>${devices} / ${limit == -1 ? "∞" : limit}</td>
+        <td>
+          <div class="actions">
+            <button class="secondary"
+              onclick="editKey('${encodeURIComponent(key)}')">
+              Edit
+            </button>
+
+            <button class="danger"
+              onclick="deleteKey('${encodeURIComponent(key)}')">
+              Delete
+            </button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+/* Prevent HTML injection in displayed values */
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+/* Create new key */
+async function createKey() {
+  const message = document.getElementById("createMessage");
+
+  try {
+    if (!databaseUrl) {
+      throw new Error("पहले Firebase connect करें");
+    }
+
+    const key = document.getElementById("newKey")
+      .value.trim();
+
+    const name = document.getElementById("newName")
+      .value.trim();
+
+    const expiryDate = document.getElementById("newExpiry").value;
+    const limitValue = document.getElementById("newLimit").value;
+
+    if (!key) {
+      throw new Error("License key enter करें");
+    }
+
+    if (licenseData[key]) {
+      throw new Error("यह key पहले से मौजूद है");
+    }
+
+    const expiresAt = expiryDate
+      ? new Date(expiryDate + "T23:59:59").getTime()
+      : 0;
+
+    const deviceLimit = limitValue === ""
+      ? 1
+      : Number(limitValue);
+
+    const newData = {
+      name: name || "Unknown",
+      status: "active",
+      createdAt: Date.now(),
+      expiresAt: expiresAt,
+      deviceLimit: deviceLimit,
+      devices: {}
+    };
+
+    await firebaseRequest(
+      currentPath + "/" + encodeURIComponent(key),
+      "PUT",
+      newData
+    );
+
+    licenseData[key] = newData;
+
+    message.className = "message success";
+    message.textContent = "License key created successfully.";
+
+    renderKeys();
+
+  } catch (error) {
+    message.className = "message error";
+    message.textContent = error.message;
+  }
+}
+
+/* Edit license key */
+async function editKey(encodedKey) {
+  const key = decodeURIComponent(encodedKey);
+  const data = licenseData[key];
+
+  if (!data) {
+    alert("Key not found");
+    return;
+  }
+
+  const name = prompt("Customer Name:", data.name || "");
+  if (name === null) return;
+
+  const status = prompt(
+    "Status (active / banned):",
+    getStatus(data)
+  );
+
+  if (status === null) return;
+
+  const expiry = prompt(
+    "Expiry timestamp (0 = Never):",
+    data.expiresAt || 0
+  );
+
+  if (expiry === null) return;
+
+  const limit = prompt(
+    "Device Limit (-1 = Unlimited):",
+    data.deviceLimit ?? 1
+  );
+
+  if (limit === null) return;
+
+  try {
+    const updated = {
+      ...data,
+      name: name,
+      status: status.toLowerCase() === "banned"
+        ? "banned"
+        : "active",
+      expiresAt: Number(expiry),
+      deviceLimit: Number(limit)
+    };
+
+    await firebaseRequest(
+      currentPath + "/" + encodeURIComponent(key),
+      "PUT",
+      updated
+    );
+
+    licenseData[key] = updated;
+
+    renderKeys();
+
+    alert("Key updated successfully.");
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+/* Delete key */
+async function deleteKey(encodedKey) {
+  const key = decodeURIComponent(encodedKey);
+
+  if (!confirm("Delete this license key?\n\n" + key)) {
+    return;
+  }
+
+  try {
+    await firebaseRequest(
+      currentPath + "/" + encodeURIComponent(key),
+      "DELETE"
+    );
+
+    delete licenseData[key];
+
+    renderKeys();
+
+    alert("Key deleted successfully.");
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+/* Auto connect on page load */
+window.addEventListener("load", connectFirebase);
+</script>
+
+</body>
+</html>
